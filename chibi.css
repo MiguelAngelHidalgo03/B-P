@@ -1,0 +1,32 @@
+/* Chibi stage: fixed transparent hitboxes; no overlay across the app. */
+.v9-companion,#roamingRat.v9-companion{position:fixed;left:0;top:0;bottom:auto;width:64px;height:64px;z-index:46;transition:none!important;transform:none;pointer-events:none;}
+.v9-companion .v9-walker,#roamingRat #ratWalker{appearance:none;display:block;position:relative;width:64px;height:64px;padding:0;margin:0;border:0;background:transparent;box-shadow:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:visible;}
+.v9-companion[data-dragging=true] .v9-walker{cursor:grabbing;}
+.v9-visual{display:inline-block;width:64px;height:64px;position:relative;vertical-align:middle;pointer-events:none;transform-origin:center;}
+.v9-companion .v9-visual{transform:scaleX(var(--rat-flip,1));}
+.v9-companion .v9-visual .animal-animated,#ratWalker .v9-visual .animal-animated{width:100%;height:100%;transform:none;background-image:var(--idle);animation:companion-idle 5s steps(1,end) infinite;}
+.v9-walker[data-pose=walk] .v9-visual .animal-animated,#ratWalker[data-pose=walk] .v9-visual .animal-animated{background-image:var(--walk);animation:companion-frames .52s steps(1,end) infinite;}
+.v9-walker[data-pose=fly] .v9-visual .animal-animated,#ratWalker[data-pose=fly] .v9-visual .animal-animated{background-image:var(--fly);animation:companion-frames .28s steps(1,end) infinite;}
+.v9-walker[data-pose=drag] .v9-visual .animal-animated,#ratWalker[data-pose=drag] .v9-visual .animal-animated{background-image:var(--drag);animation:companion-frames .45s steps(1,end) infinite;}
+.v9-walker[data-pose=love] .v9-visual .animal-animated,#ratWalker[data-pose=love] .v9-visual .animal-animated{background-image:var(--love);animation:companion-frames .9s steps(1,end) infinite;}
+.v9-walker[data-pose=eat] .v9-visual .animal-animated,#ratWalker[data-pose=eat] .v9-visual .animal-animated{background-image:var(--eat);animation:companion-frames .65s steps(1,end) infinite;}
+.v9-walker[data-pose=play] .v9-visual .animal-animated,#ratWalker[data-pose=play] .v9-visual .animal-animated{background-image:var(--play);animation:companion-frames .65s steps(1,end) infinite;}
+.v9-walker[data-pose=sleep] .v9-visual .animal-animated,#ratWalker[data-pose=sleep] .v9-visual .animal-animated{background-image:var(--sleep);animation:companion-frames 3s steps(1,end) infinite;}
+.v9-walker[data-pose=special] .v9-visual .animal-animated,#ratWalker[data-pose=special] .v9-visual .animal-animated{background-image:var(--special);animation:companion-frames .85s steps(1,end) infinite;}
+.v9-hat{position:absolute;width:24px;height:24px;top:var(--hat-top,3px);left:var(--hat-left,26px);image-rendering:pixelated;filter:drop-shadow(1px 1px 0 #59414c30);pointer-events:none;}
+.v9-visual[data-kind=rat]{--hat-left:29px;--hat-top:5px}.v9-visual[data-kind=bird]{--hat-left:33px;--hat-top:6px}.v9-visual[data-kind=pigeon]{--hat-left:33px;--hat-top:0px}.v9-visual[data-kind=cockatiel]{--hat-left:35px;--hat-top:-2px}.v9-visual[data-kind=lovebird]{--hat-left:31px;--hat-top:2px}.v9-visual[data-kind=guinea]{--hat-left:30px;--hat-top:13px}.v9-visual[data-kind=sloth]{--hat-left:27px;--hat-top:13px}.v9-visual[data-kind=croc],.v9-visual[data-kind=salamander]{--hat-left:37px;--hat-top:15px}.v9-visual[data-kind=crab]{--hat-left:20px;--hat-top:18px}.v9-visual[data-kind=bat]{--hat-left:20px;--hat-top:16px}.v9-visual[data-kind=frog]{--hat-left:20px;--hat-top:12px}.v9-walker[data-pose=sleep] .v9-hat{visibility:hidden;}
+.v9-walker:is([data-pose=play],[data-pose=fly],[data-pose=walk]) .v9-hat{animation:hat-hop .52s steps(2,end) infinite;}@keyframes hat-hop{50%{transform:translateY(-3px)}}
+#ratPopup.v9-popup{position:fixed!important;z-index:60;transform:none!important;bottom:auto!important;max-height:min(65dvh,520px);overflow-y:auto;pointer-events:auto;width:min(280px,calc(100vw - 20px));padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px #19162929;}
+.v9-popup .rat-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}.v9-popup .rat-actions .btn{font-size:11px;white-space:normal;min-height:32px;padding:6px;}.v9-popup>.btn{margin-top:5px;width:100%;}.v9-popup .tiny-link{margin-top:8px;}.v9-wardrobe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0;}.v9-wardrobe .v9-visual{transform:scale(.76);height:64px;width:64px;margin:-8px 0;}.v9-wardrobe .v9-visual .pixel{width:64px;height:64px;}.v9-wardrobe .companion-option{min-height:77px;}.v9-pet-list{display:grid;gap:6px;}.v9-pet-list>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:4px;align-items:center;font-size:12px;}.v9-pet-list .pixel{width:28px;height:28px;}.v9-pet-list .btn{font-size:10px;padding:5px;}.v9-room-animals{position:absolute;bottom:2%;left:5%;right:5%;display:flex;align-items:flex-end;justify-content:center;gap:2%;pointer-events:none;}.v9-room-pet{border:0;background:none;pointer-events:auto;padding:0;cursor:pointer;}.v9-room-pet .v9-visual .pixel{width:64px;height:64px;}.v9-room-pet .v9-visual{animation:chibi-room-bob 4s steps(2,end) infinite;}.v9-room-pet:nth-child(2n) .v9-visual{animation-delay:-2s;}@keyframes chibi-room-bob{50%{transform:translateY(-2px)}}
+.v9-bubble{position:absolute;white-space:normal;pointer-events:none;max-width:145px;width:max-content;}
+@media(max-width:500px){.v9-room-animals{gap:0;}.v9-room-pet .v9-visual{transform:scale(.8);margin:0 -6px;}}
+@media(prefers-reduced-motion:reduce){.v9-visual,.v9-hat,.v9-visual .animal-animated{animation:none!important;}}
+
+/* Soft Chibi: subpixel antialiasing only for animal artwork. */
+.animal-animated,.animal-sprite,.pixel-rat,.v9-companion .v9-visual,
+.v9-visual .animal-animated,.v9-hat{image-rendering:auto!important;}
+.v9-hat{shape-rendering:geometricPrecision;}
+
+/* Chibi HD: use interpolated rendering at every device pixel ratio. */
+.pixel.animal-animated,.pixel.animal-sprite,.v9-companion .animal-animated,
+.v9-visual .animal-animated,#ratWalker .animal-animated,.v9-hat{image-rendering:auto!important;}

@@ -1,0 +1,14 @@
+/* V6: original low-resolution artwork; no external assets. */
+.animal-sprite,.pixel-rat{image-rendering:pixelated;object-fit:contain;aspect-ratio:1/1;user-select:none;}
+.pixel-rat{background:url('animals/rat-idle.png') 0 0/400% 100% no-repeat;display:inline-block;animation:mochi-idle 5s steps(1,end) infinite;}
+@keyframes mochi-idle{0%,100%{background-position:0 0}42%{background-position:33.3333% 0}89%{background-position:66.6667% 0}94%{background-position:100% 0}}
+@keyframes mochi-frames{0%,100%{background-position:0 0}25%{background-position:33.3333% 0}50%{background-position:66.6667% 0}75%{background-position:100% 0}}
+#ratWalker .pixel-rat{animation:mochi-idle 5s steps(1,end) infinite;transform:scaleX(var(--rat-flip,1));}
+#ratWalker[data-pose=walk] .pixel-rat{background-image:url('animals/rat-walk.png');animation:mochi-frames .48s steps(1,end) infinite;}
+#ratWalker[data-pose=love] .pixel-rat,body[data-mochi-pose=love] :is(.room-mochi,.pet-art) .pixel-rat{background-image:url('animals/rat-love.png');animation:mochi-frames .95s steps(1,end) infinite;}
+#ratWalker[data-pose=eat] .pixel-rat,body[data-mochi-pose=eat] :is(.room-mochi,.pet-art) .pixel-rat{background-image:url('animals/rat-eat.png');animation:mochi-frames .56s steps(1,end) infinite;}
+#ratWalker[data-pose=play] .pixel-rat,body[data-mochi-pose=play] :is(.room-mochi,.pet-art) .pixel-rat{background-image:url('animals/rat-play.png');animation:mochi-frames .72s steps(1,end) infinite;}
+.room-mochi .pixel-rat{height:auto;animation:mochi-idle 5s steps(1,end) infinite,room-wander 12s steps(24,end) infinite;}
+.pet-art>.pixel-rat{animation:mochi-idle 5s steps(1,end) infinite;}
+.side-zoo .pixel-rat{animation:mochi-idle 5s steps(1,end) infinite;}
+@media(prefers-reduced-motion:reduce){.pixel-rat,.animal-sprite,#ratWalker .pixel-rat,.room-mochi .pixel-rat,.pet-art .pixel-rat{animation:none!important;background-position:0 0!important;}}
