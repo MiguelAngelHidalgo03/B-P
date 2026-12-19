@@ -1,0 +1,20 @@
+/* V61: action-specific artwork, one drawn pose with restrained local raster motion.
+   No generic body bounce: the food and water vessels stay on the ground. */
+.v9-companion .v9-walker:is([data-pose=eat],[data-pose=drink],[data-pose=sniff]) .v9-visual:has(.animal-animated[data-care-art=true]) {
+  animation:none !important;
+}
+.v9-companion .v9-walker:is([data-pose=eat],[data-pose=drink],[data-pose=sniff]) .animal-animated[data-care-art=true] {
+  background-size:400% 100% !important;
+  animation:companion-frames var(--care-cycle,.64s) steps(1,end) infinite !important;
+  image-rendering:auto !important;
+}
+.v9-companion .v9-walker[data-pose=eat] .animal-animated[data-care-art=true] {background-image:var(--eat) !important;--care-cycle:.64s;}
+.v9-companion .v9-walker[data-pose=drink] .animal-animated[data-care-art=true] {background-image:var(--drink) !important;--care-cycle:.84s;}
+.v9-companion .v9-walker[data-pose=sniff] .animal-animated[data-care-art=true] {background-image:var(--sniff) !important;--care-cycle:.72s;}
+/* Head positions differ from the approved resting portraits. Temporary concealment. */
+.v9-companion .v9-walker:is([data-pose=eat],[data-pose=drink],[data-pose=sniff]) .v9-visual:has(.animal-animated[data-care-art=true]) .v9-hat {visibility:hidden;}
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker:is([data-pose=eat],[data-pose=drink],[data-pose=sniff]) .animal-animated[data-care-art=true] {animation:none !important;background-position:0 0 !important;}
+}
+/* The kitchen already uses the eat atlas; its renderer uses the same cadence. */
+.bp24-room-actor.eat .bp25-room-animal:is([data-animal=rat],[data-animal=bird],[data-animal=cat],[data-animal=dog],[data-animal=guinea],[data-animal=bunny],[data-animal=bear],[data-animal=sloth],[data-animal=fox],[data-animal=chick],[data-animal=frog],[data-animal=croc],[data-animal=salamander]) .bp26-actor-sheet:not(.bp26-actor-fallback) {animation-duration:.64s !important;}

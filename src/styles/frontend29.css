@@ -1,0 +1,144 @@
+/* V29 — visual foundation. Theme tokens are shared by all existing modules.
+   No layout or data logic is replaced here. Art remains a separate PNG pack. */
+.app-body[data-theme=forest] {
+  color-scheme:light;
+  --bg:#e7ecd9; --surface:#fffaf0; --surface-2:#f8f3e7;
+  --sidebar:#f1eee0; --text:#35463a; --muted:#657364; --line:#d9ddcb;
+  --accent:#66876e; --accent-deep:#3e654a; --soft:#e1ead9;
+  --soft-2:#f2e5d5; --dark-soft:#d1dfcc; --good:#4c7858;
+  --bp29-wood:#ad8b67; --bp29-shell:#f1eee0f5; --bp29-glow:#fff7d9;
+  --bp29-button-ink:#fffdf6;
+}
+.app-body[data-theme=night] {
+  color-scheme:dark;
+  --bg:#211d30; --surface:#30283b; --surface-2:#382f43;
+  --sidebar:#282235; --text:#f7ecdf; --muted:#c0b3c2; --line:#514359;
+  --accent:#b9a1d6; --accent-deep:#e5c9f0; --soft:#473a56;
+  --soft-2:#47364c; --dark-soft:#50405e; --good:#a6c8a4;
+  --bp29-wood:#a47f70; --bp29-shell:#282235f5; --bp29-glow:#d8aa71;
+  --bp29-button-ink:#2c2237;
+}
+.app-body {
+  --radius:16px;
+  --shadow:0 6px 18px #241e2920;
+  --font:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:Georgia,'Times New Roman',serif;
+  font-size:14px; line-height:1.55;
+}
+/* Keep the landscape readable, while allowing its edges to remain visible. */
+.living-world:after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#f5eddb10,transparent 45%,#294b2920);}
+.app-body[data-theme=night] .living-world:after {background:linear-gradient(180deg,#261d381f,transparent 35%,#251c352f);}
+.app-body .content:before {display:none!important;}
+.app-body .content {max-width:1512px;padding:26px clamp(18px,3vw,44px) 84px;}
+.app-body .sidebar {width:238px;background:var(--bp29-shell);border-right:1px solid var(--line);padding:19px 13px 15px;gap:14px;}
+.app-body .brand {padding:2px 6px 13px;margin:0;border-bottom:1px solid var(--line);align-items:center;gap:8px;}
+.app-body .brand b {font-family:var(--display);font-size:19px;letter-spacing:-.7px;font-weight:700;color:var(--text);}
+.app-body .brand b span {color:var(--accent-deep);}
+.app-body .brand small {font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3;}
+.app-body .brand-icon {background:var(--soft);border:1px solid var(--line);border-radius:13px;width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;}
+.app-body .brand-icon .pixel {width:35px;height:35px;}
+.app-body .side-nav {gap:4px;}
+.app-body .nav-group .group-button {min-height:43px;padding:6px 9px;border-radius:10px;font-size:13px;font-weight:650;color:var(--text);}
+.app-body .side-nav button:hover {background:var(--soft);color:var(--accent-deep);}
+.app-body .side-nav button.active,.app-body .group-button.active {background:var(--soft);color:var(--accent-deep);}
+.app-body .side-sub {margin:3px 0 5px 24px;padding-left:8px;border-left:1px solid var(--line);}
+.app-body .side-sub button {font-size:12px;min-height:29px;font-weight:550;padding:4px 8px;}
+.app-body .topbar {min-height:66px;padding:10px clamp(18px,3vw,44px);gap:10px;background:var(--bp29-shell);border-bottom:1px solid var(--line);}
+.app-body .topbar-date {font-size:13px;font-weight:650;color:var(--text);}
+.app-body .topbar-right {gap:8px;}
+.app-body .theme-switch,.app-body .bp23-options {min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);}
+.app-body .profile-toggle {background:var(--surface-2);padding:3px;border-radius:12px;}
+.app-body .profile-toggle button {min-height:36px;font-size:12px;font-weight:650;padding:5px 9px;}
+.app-body .profile-toggle button.selected {background:var(--soft);color:var(--accent-deep);box-shadow:none;}
+.app-body .page-title {font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.8px;line-height:1.12;}
+.app-body .section-head {margin:5px 0 20px;}
+.app-body .card {background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);}
+.app-body .card-title {font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.25px;line-height:1.25;}
+.app-body .card-top {gap:8px;}
+.app-body .card h3 {line-height:1.35;}
+.app-body .muted,.app-body .item-meta,.app-body .empty {color:var(--muted);}
+.app-body .btn {min-height:39px;font-size:13px;font-weight:650;border-radius:10px;padding:8px 13px;color:var(--bp29-button-ink);}
+.app-body .btn.secondary,.app-body .btn.ghost {background:var(--surface-2);border-color:var(--line);color:var(--text);}
+.app-body .btn.tiny {font-size:12px;min-height:32px;padding:5px 10px;}
+.app-body .btn:hover {transform:none;filter:brightness(.97);}
+.app-body .mini-delete {min-width:36px!important;min-height:36px!important;font-size:19px!important;}
+.app-body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):not(.board11-input) {color:var(--text);background:var(--surface-2);border-color:var(--line);border-radius:10px;}
+.app-body :is(input,textarea)::placeholder {color:var(--muted);opacity:.85;}
+.app-body :is(input,select,textarea,button,a):focus-visible {outline:2px solid var(--accent-deep);outline-offset:3px;}
+.app-body input[type=number] {appearance:textfield;-moz-appearance:textfield;}
+.app-body input[type=number]::-webkit-inner-spin-button,.app-body input[type=number]::-webkit-outer-spin-button {appearance:none;margin:0;}
+.app-body :is(input[type=checkbox],input[type=radio],input[type=range]) {accent-color:var(--accent);}
+.app-body .modal-panel {border-radius:19px;box-shadow:0 18px 70px #17121c60;}
+.app-body .modal-top h2 {font-family:var(--display);}
+.app-body :is(.inner-tabs,.subnav) {border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:6px;}
+.app-body :is(.inner-tabs,.subnav) button {min-height:38px;border-radius:9px;font-weight:650;}
+/* The actual house remains interactive. Improve its frame, spacing and object labels. */
+.bp24-house-tools {margin-bottom:12px;}
+.bp24-house-tools .btn {background:var(--surface)!important;box-shadow:0 2px 7px #30243824;}
+.bp24-roof {border-bottom:7px solid #6b4c42;box-shadow:0 9px 18px #2b202c55;}
+.bp24-house-grid {border-color:#795441;gap:5px;background:#795441;box-shadow:0 8px 24px #251b2440;}
+.bp24-room-label {font-family:var(--display);font-weight:700;padding:4px 12px;border-radius:6px;}
+.bp24-room-object.hot span {border-radius:5px;font-weight:550;background:#fff2dbf5;}
+.bp24-room-object.hot:hover img,.bp24-room-object.hot:focus-visible img {filter:drop-shadow(0 0 5px #fff3ce);}
+/* Rebalance the dashboard and preserve all current widget IDs and actions. */
+.app-body .home-v5,.app-body .home-right,.app-body .home-lower {gap:14px;}
+.app-body .home-calendar .calendar-grid .day-cell {min-height:64px;border-radius:9px;}
+.app-body .home-calendar .calendar-grid .day-cell.today {box-shadow:inset 0 0 0 1px var(--accent);}
+.app-body .home-calendar .month-label {font-family:var(--display);text-transform:none;}
+.app-body .home-tile .empty {padding:12px 0;}
+.app-body .home-tile .card-top {margin-bottom:11px;}
+.app-body .home-tile .card-title .pixel,.app-body .home-calendar .card-title .pixel {width:32px;height:32px;}
+.app-body .bp24-partner {border-color:var(--line);}
+.app-body .bp24-partner blockquote {margin:8px 0;background:var(--soft);padding:9px 12px;border-radius:9px;}
+/* The collection uses still PNG portraits; current wardrobe layout is retained. */
+.app-body .bp25-library button,.app-body .bp25-animal-grid button {border-radius:12px;min-width:0;}
+.app-body .bp25-library button img,.app-body .bp25-animal-grid button img {image-rendering:auto;}
+.app-body .bp25-pet-card {gap:15px;}
+.app-body .bp25-pet-portrait {background:radial-gradient(ellipse at 50% 70%,var(--soft),var(--surface-2) 85%);border-radius:14px;}
+.app-body .bp24-profiles {align-items:start;}
+.app-body .bp24-profile {align-content:start;}
+.app-body .bp24-profile label {align-content:start;}
+@media (min-width:1200px) {
+  .app-body .home-v5 {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);}
+}
+@media(max-height:820px) and (min-width:801px) {
+  .app-body .sidebar {gap:8px;padding-top:12px;}
+  .app-body .nav-group .group-button {min-height:38px;padding:4px 8px;}
+  .app-body .side-sub button {min-height:23px;padding:3px 8px;}
+}
+@media(max-width:980px) {
+  .app-body .content {padding:18px 18px 100px;}
+  .app-body .sidebar {width:210px;}
+}
+@media(max-width:760px) {
+  .app-body .sidebar {display:none;}
+  .app-body .topbar {padding:8px 11px;min-height:60px;}
+  .app-body .topbar-right {gap:4px;flex-wrap:wrap;justify-content:space-between;}
+  .app-body .theme-switch,.app-body .bp23-options {min-height:40px;}
+  .app-body .profile-toggle button {font-size:11px;min-height:36px;padding:4px 6px;}
+  .app-body .content {padding:15px 11px 115px;}
+  .app-body .card {padding:14px;border-radius:13px;}
+  .app-body .page-title {font-size:29px;}
+  .app-body .card-title {font-size:17px;}
+  .app-body .home-calendar .calendar-grid .day-cell {min-height:49px;}
+  .app-body .home-v5,.app-body .home-right,.app-body .home-lower {gap:10px;}
+  .app-body .mobile-nav {background:var(--bp29-shell);padding:5px 3px max(5px,env(safe-area-inset-bottom));gap:2px;box-shadow:0 -4px 18px #261d3026;}
+  .app-body .mobile-nav button {min-height:46px;color:var(--text);font-weight:650;}
+  .app-body .mobile-nav button small {font-size:9px;line-height:1.15;overflow-wrap:anywhere;}
+  .app-body .bp24-room-label {font-size:10px;padding:2px 6px;}
+  .app-body .modal-panel {padding:16px;}
+  .app-body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea) {font-size:16px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .app-body {scroll-behavior:auto;}
+  .app-body .btn,.app-body .side-nav button {transition:none;}
+}
+
+/* V58: static navigation portraits, explicit size and no sprite clipping. */
+.app-body .bp58-nav-animal { display:inline-block; object-fit:contain; object-position:center; image-rendering:auto; flex:0 0 auto; vertical-align:middle; background:none; transform:none; animation:none; }
+.app-body #sideNav .bp58-nav-animal { width:36px; height:36px; }
+.app-body .brand-icon .bp58-nav-animal { width:38px; height:38px; }
+.app-body .profile-toggle .bp58-nav-animal { width:28px; height:28px; }
+.app-body #mobileNav .bp58-nav-animal { width:28px; height:28px; }
+.app-body .bp-widget-options label { min-height:36px; align-items:center; }
+@media (max-width:380px) { .app-body .profile-toggle .bp58-nav-animal { width:22px!important; height:22px!important; } .app-body #mobileNav .bp58-nav-animal { width:24px; height:24px; } }

@@ -1,0 +1,26 @@
+/* V40 · All six illustrated flight cycles share an eye anchor.
+   Do not add a second wing/tilt animation; runtime still controls trajectory and direction. */
+.v9-companion .v9-walker[data-pose=fly] .v9-visual:is([data-kind=bird],[data-kind=pigeon],[data-kind=cockatiel],[data-kind=lovebird],[data-kind=owl],[data-kind=bat]) {
+  animation:none !important;
+}
+.v9-companion .v9-walker[data-pose=fly] .v9-visual:is([data-kind=bird],[data-kind=pigeon],[data-kind=cockatiel],[data-kind=lovebird],[data-kind=owl],[data-kind=bat]) .animal-animated {
+  animation-duration:.44s !important;
+  image-rendering:auto !important;
+}
+.v9-companion .v9-walker[data-pose=fly] .v9-visual[data-kind=pigeon] .animal-animated { animation-duration:.52s !important; }
+.v9-companion .v9-walker[data-pose=fly] .v9-visual[data-kind=cockatiel] .animal-animated { animation-duration:.48s !important; }
+.v9-companion .v9-walker[data-pose=fly] .v9-visual[data-kind=lovebird] .animal-animated { animation-duration:.40s !important; }
+/* The old accessory anchors match the standing portrait, not this flight sheet. */
+.v9-walker[data-pose=fly] .v9-visual:is([data-kind=bird],[data-kind=pigeon],[data-kind=cockatiel],[data-kind=lovebird],[data-kind=owl],[data-kind=bat]) .v9-hat {visibility:hidden;}
+@media (prefers-reduced-motion:reduce) {
+  .v9-companion .v9-walker[data-pose=fly] .v9-visual:is([data-kind=bird],[data-kind=pigeon],[data-kind=cockatiel],[data-kind=lovebird],[data-kind=owl],[data-kind=bat]) .animal-animated {
+    animation:none !important;
+    background-position:0 0 !important;
+  }
+}
+
+/* Slower owl wingbeat; faster bat wingbeat. Same cadence in the scenery. */
+.v9-companion .v9-walker[data-pose=fly] .v9-visual[data-kind=owl] .animal-animated,
+.living-world .bp25-wild-bird:not(.fish) .bp25-flight[data-kind=owl] { animation-duration:.60s !important; }
+.v9-companion .v9-walker[data-pose=fly] .v9-visual[data-kind=bat] .animal-animated,
+.living-world .bp25-wild-bird:not(.fish) .bp25-flight[data-kind=bat] { animation-duration:.38s !important; }

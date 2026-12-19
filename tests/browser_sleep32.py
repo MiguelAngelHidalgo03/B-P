@@ -1,0 +1,58 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import mimetypes,json,os
+r=Path(__file__).resolve().parents[1]
+out=r/'tests'/'output';out.mkdir(exist_ok=True)
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+ ctx=browser.new_context(viewport={'width':1440,'height':1000},device_scale_factor=1)
+ page=ctx.new_page();errors=[];missing=[]
+ page.on('pageerror',lambda e: errors.append(str(e)))
+ def route(req):
+  from urllib.parse import urlparse,unquote
+  u=urlparse(req.request.url)
+  if u.hostname!='bp28.local':return req.abort()
+  f=r/unquote(u.path.lstrip('/'))
+  if f.is_file():req.fulfill(path=f,content_type=mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
+  else:missing.append(u.path);req.fulfill(status=404,body='not found')
+ page.route('**/*',route)
+ import re
+ html=(r/'app.html').read_text()
+ def css(m):
+  path=m.group(1).split('?')[0];f=r/path
+  code=f.read_text();code=re.sub(r'url\(\s*[\"\']?([^\)\"\']+)[\"\']?\s*\)',lambda n: 'url(\"'+('http://bp28.local/'+str((f.parent/n.group(1).split('?')[0]).resolve().relative_to(r)) if not n.group(1).startswith(('data:','http','#')) else n.group(1))+'\")',code)
+  return '<style>'+code+'</style>'
+ html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,html)
+ html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (r/m.group(1).split('?')[0]).read_text().replace('</script','<\\/script')+'</script>',html)
+ html=html.replace('<head>','<head><base href="http://bp28.local/"><script>const _store=new Map; Object.defineProperty(window,"localStorage",{value:{getItem:k=>_store.get(k)??null,setItem:(k,v)=>_store.set(k,String(v)),removeItem:k=>_store.delete(k)}});</script>')
+ page.set_content(html,wait_until='domcontentloaded');page.wait_for_timeout(1200)
+ # Verify the completed sleeping art is actually used in the two resting rooms.
+ sleepers=page.locator('.bp24-room:is([data-room=living],[data-room=bed]) .bp24-room-actor.sleep')
+ assert sleepers.count()==2
+ kinds=sleepers.locator('[data-animal]').evaluate_all('(xs)=>xs.map(x=>x.dataset.animal)')
+ assert len(set(kinds))==2 and set(kinds)<=set(['rat','bird','cat','dog']),kinds
+ assert sleepers.locator('img').evaluate_all('(xs)=>xs.every(x=>x.complete && x.naturalWidth===2048 && x.src.includes("/poses/sleep.png?v=32"))')
+ assert sleepers.evaluate_all('(xs)=>xs.every(x=>getComputedStyle(x).animationName==="none")')
+ actor=sleepers.locator('img').first
+ frames=set()
+ for _ in range(5):
+  frames.add(actor.evaluate('(e)=>getComputedStyle(e).transform'));page.wait_for_timeout(920)
+ assert len(frames)>=3,frames
+ # Night theme: the roaming animals load the new atlas, not the awake portrait.
+ if page.locator('body').get_attribute('data-theme')!='night':page.locator('#themeButton').click()
+ page.locator('#ratWalker[data-pose=sleep]').wait_for(timeout=10000)
+ rat=page.locator('#ratWalker .animal-animated')
+ assert '/rat/poses/sleep.png?v=32' in rat.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+ page.screenshot(path=str(out/'sleep32.png'))
+ # Add cat through the actual management interface and select the "Tumbarse" action.
+ page.locator('#sideNav [data-action="pet-manage25"]').first.click()
+ page.locator('#modalOverlay [data-action="pet-add25"][data-id="cat"]').click()
+ page.locator('#activeForm [type=submit]').click()
+ cat=page.locator('.v9-companion button:has(.v9-visual[data-kind="cat"])')
+ cat.click();page.locator('#ratPopup [data-action="pet-special9"]').click()
+ assert cat.get_attribute('data-pose')=='special'
+ assert '/cat/poses/special.png?v=32' in cat.locator('.animal-animated').evaluate('(e)=>getComputedStyle(e).backgroundImage')
+ assert not errors,errors
+ assert not missing,missing
+ print('OK: resting actors, 4-frame breathing, roaming sleep, cat lying action',kinds,frames)
+ browser.close()

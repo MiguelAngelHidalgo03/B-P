@@ -1,0 +1,194 @@
+[
+  {
+    "kind": "bunny",
+    "source": "../documentacion/referencias/poses-marcha-v44-conejo.png",
+    "eyes": [
+      [
+        460,
+        308
+      ],
+      [
+        1090,
+        259
+      ],
+      [
+        499,
+        811
+      ],
+      [
+        1095,
+        951
+      ]
+    ],
+    "scale": 0.78,
+    "eye_x": 375,
+    "floor": 478,
+    "lift": [
+      0,
+      20,
+      54,
+      0
+    ],
+    "duration_ms": 620
+  },
+  {
+    "kind": "guinea",
+    "source": "../documentacion/referencias/poses-marcha-v45-cobaya.png",
+    "eyes": [
+      [
+        570,
+        180
+      ],
+      [
+        1353,
+        180
+      ],
+      [
+        590,
+        699
+      ],
+      [
+        1358,
+        698
+      ]
+    ],
+    "scale": 0.65,
+    "eye_x": 380,
+    "floor": 466,
+    "lift": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "duration_ms": 700
+  },
+  {
+    "kind": "frog",
+    "source": "../documentacion/referencias/poses-marcha-v46-rana.png",
+    "eyes": [
+      [
+        475,
+        185
+      ],
+      [
+        1214,
+        128
+      ],
+      [
+        493,
+        595
+      ],
+      [
+        1210,
+        704
+      ]
+    ],
+    "scale": 0.82,
+    "eye_x": 322,
+    "floor": 478,
+    "lift": [
+      0,
+      24,
+      72,
+      0
+    ],
+    "duration_ms": 720
+  },
+  {
+    "kind": "crab",
+    "source": "../documentacion/referencias/poses-marcha-v47-cangrejo.png",
+    "eyes": [
+      [
+        322,
+        241
+      ],
+      [
+        1074,
+        226
+      ],
+      [
+        330,
+        744
+      ],
+      [
+        1071,
+        749
+      ]
+    ],
+    "scale": 0.76,
+    "eye_x": 199,
+    "floor": 478,
+    "lift": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "duration_ms": 600
+  },
+  {
+    "kind": "penguin",
+    "source": "../documentacion/referencias/poses-marcha-v48-pinguino.png",
+    "eyes": [
+      [
+        450,
+        161
+      ],
+      [
+        1115,
+        162
+      ],
+      [
+        470,
+        676
+      ],
+      [
+        1137,
+        676
+      ]
+    ],
+    "scale": 0.94,
+    "eye_x": 269,
+    "floor": 478,
+    "lift": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "duration_ms": 760
+  },
+  {
+    "kind": "croc",
+    "source": "../documentacion/referencias/poses-marcha-v49-cocodrilo.png",
+    "eyes": [
+      [
+        545,
+        205
+      ],
+      [
+        1299,
+        200
+      ],
+      [
+        550,
+        689
+      ],
+      [
+        1300,
+        687
+      ]
+    ],
+    "scale": 0.63,
+    "eye_x": 350,
+    "floor": 478,
+    "lift": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "duration_ms": 800
+  }
+]

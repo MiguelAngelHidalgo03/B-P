@@ -1,0 +1,56 @@
+/* V27 visual layer. Loaded after the legacy cascade. All interactive objects stay in the DOM. */
+html, body { min-height:100%; }
+.living-world {
+  position:fixed !important; inset:0 !important; width:100% !important; height:100% !important;
+  height:100dvh !important; min-height:100vh; overflow:hidden; pointer-events:none;
+  --bp27-active:var(--bp27-desktop, var(--bp25-landscape));
+  background-position:center center !important; background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+@media (max-aspect-ratio: 4/5) {
+  .living-world { --bp27-active:var(--bp27-portrait,var(--bp27-desktop)); }
+}
+.living-world .bp25-wild-bird:not(.fish) .bp25-flight {
+  background-size:400% 100% !important; background-repeat:no-repeat !important;
+  animation:bp27-flap .38s steps(1,end) infinite !important;
+}
+@keyframes bp27-flap {0%{background-position:0 0}25%{background-position:33.333333% 0}50%{background-position:66.666667% 0}75%,100%{background-position:100% 0}}
+.v9-companion .v9-walker[data-pose=fly] .animal-animated,
+#ratWalker[data-pose=fly] .animal-animated {
+  background-image:var(--fly) !important; background-size:400% 100% !important;
+  animation:bp27-flap .36s steps(1,end) infinite !important;
+}
+.bp25-wild-bird .bp25-wing {display:none!important;}
+.bp23-static .living-world *, body.bp23-static .living-world *{animation:none!important;}
+@media(prefers-reduced-motion:reduce){.living-world .bp25-wild-bird:not(.fish) .bp25-flight,.v9-companion .v9-walker[data-pose=fly] .animal-animated,#ratWalker[data-pose=fly] .animal-animated{animation:none!important; background-position:0 0!important;}}
+/* Cottage structure, woodwork and greenery. Decoration controls still set --wall and --floor. */
+.bp24-house { position:relative; margin-bottom:22px; }
+.bp24-roof {height:clamp(34px,4.2vw,66px);margin:0 -1.3%;border-radius:8px 8px 3px 3px;border:0;border-bottom:5px solid #67483f;position:relative;background:#a77c70 url('../../assets/art/chibi/house/textures/roof.png') repeat center/280px 72px;box-shadow:0 7px 12px #291b2345;z-index:2;}
+.bp24-roof:before,.bp24-roof:after{content:'';position:absolute;top:-16px;width:clamp(72px,13vw,160px);height:clamp(65px,9vw,100px);background:url('../../assets/art/chibi/house/decor/ivy.png') center/contain no-repeat;z-index:3;pointer-events:none;}
+.bp24-roof:before{left:0;}.bp24-roof:after{right:0;transform:scaleX(-1);}
+.bp24-house-grid{gap:5px;border:5px solid #795746;background:#795746;border-top:0;box-shadow:0 12px 22px #29202b50;border-radius:0 0 11px 11px;}
+.bp24-room:not([data-room=garden]){background:var(--wall);filter:none;}
+.bp24-room:not([data-room=garden]) .bp24-room-wall{background-color:var(--wall);background-image:linear-gradient(180deg,#fff1ce3b,#67433614),url('../../assets/art/chibi/house/textures/wall.png');background-blend-mode:normal,multiply;background-size:auto,150px 150px;}
+.bp24-room:not([data-room=garden]) .bp24-room-floor{background-color:var(--floor);background-image:linear-gradient(180deg,#4b332e24,#fff2d21a),url('../../assets/art/chibi/house/textures/floor.png');background-size:auto,260px 130px;background-blend-mode:normal,multiply;border-top:4px solid #76513f85;}
+.bp24-room[data-floor=tile] .bp24-room-floor,.bp24-room[data-room=kitchen] .bp24-room-floor{background-image:linear-gradient(90deg,transparent 0 22px,#765c4140 22px 24px),linear-gradient(0deg,transparent 0 18px,#765c4140 18px 20px),url('../../assets/art/chibi/house/textures/wall.png');background-size:auto,auto,150px 150px;}
+.bp24-room:not([data-room=garden]):after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 5px 9px #60433335,inset 0 -3px 7px #60433330;background:radial-gradient(ellipse at 52% 12%,#fff5bc38,transparent 62%);}
+body[data-theme=night] .bp24-room:not([data-room=garden]){filter:none;}
+body[data-theme=night] .bp24-room:not([data-room=garden]):after{background:radial-gradient(ellipse at 50% 20%,#ffcf826b,transparent 68%),linear-gradient(180deg,#65495513,#5d40401b);}
+.bp24-room-label{left:50%;transform:translateX(-50%);white-space:nowrap;top:7px;border-radius:7px;padding:3px 10px;background:#fff0d6;border:1px solid #c8a47f;box-shadow:0 2px 3px #553c2733;}
+.bp24-room-object img,.bp24-window img,.bp24-picture img{image-rendering:auto;filter:drop-shadow(0 3px 2px #533b2c39);}
+.bp24-room-object.hot span{background:#fff1d9f5;box-shadow:0 1px 3px #62473635;}
+.bp24-room[data-room=garden],.bp26-yard{background-image:url('../../assets/art/chibi/backgrounds/yard/day.png')!important;background-position:center center!important;background-size:cover!important;}
+body[data-theme=night] .bp24-room[data-room=garden],body[data-theme=night] .bp26-yard{background-image:url('../../assets/art/chibi/backgrounds/yard/night.png')!important;}
+.bp25-forest-scene{background-image:url('../../assets/art/chibi/backgrounds/meadow/day.png');}
+body[data-theme=night] .bp25-forest-scene{background-image:url('../../assets/art/chibi/backgrounds/meadow/night.png');}
+/* The mobile house is a two-room grid, never a four-column miniature. */
+@media(max-width:980px){.bp24-house-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.bp24-roof{height:31px;margin:0 -2px;}.bp24-roof:before,.bp24-roof:after{width:72px;height:53px;top:-8px;}.bp24-house-grid{border-width:3px;gap:3px;}.bp24-room:not(.editor){aspect-ratio:1.16;}.bp24-room-label{font-size:10px;padding:2px 6px;top:3px;}.bp24-room-object.hot span{font-size:9px;padding:2px 3px;}.bp24-house-tools .btn{min-height:36px;}.bp26-yard{background-position:center 55%!important;}}
+/* Turn at the endpoint without interpolating through scaleX(0). */
+@keyframes bp26-room-roam{
+  0%{left:8%;transform:scaleX(1)}
+  47%{left:68%;transform:scaleX(1)}
+  47.1%{left:68%;transform:scaleX(-1)}
+  98%{left:8%;transform:scaleX(-1)}
+  98.1%,100%{left:8%;transform:scaleX(1)}
+}

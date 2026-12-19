@@ -1,0 +1,211 @@
+/* V41 · Illustrated terrestrial locomotion. The sprite drives the steps;
+   the runtime controls travel and direction, without an extra rocking motion. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=rat] {
+  animation: none !important;
+}
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=rat] .animal-animated {
+  animation-duration: .60s !important;
+  image-rendering: auto !important;
+}
+/* The standing accessory anchor would float above the lowered walking head. */
+.v9-walker[data-pose=walk] .v9-visual[data-kind=rat] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=rat] .bp26-actor-sheet {
+  animation-duration: .60s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=rat] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=rat] .bp26-actor-sheet {
+    animation: none !important;
+    background-position: 0 0 !important;
+  }
+}
+
+/* V42 · Calico cat illustrated gait. Same atlas format and direction logic. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=cat] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=cat] .animal-animated { animation-duration: .64s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=cat] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=cat] .bp26-actor-sheet { animation-duration: .64s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=cat] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=cat] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V43 · Golden puppy illustrated gait. Same atlas format and direction logic. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=dog] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=dog] .animal-animated { animation-duration: .68s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=dog] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=dog] .bp26-actor-sheet { animation-duration: .68s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=dog] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=dog] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V44 · Rabbit hopping cycle. Same atlas format and direction logic. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bunny] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bunny] .animal-animated { animation-duration: .62s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=bunny] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=bunny] .bp26-actor-sheet { animation-duration: .62s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bunny] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=bunny] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V45 · Guinea pig illustrated gait, with the floor aligned to its idle pose. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=guinea] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=guinea] .animal-animated { animation-duration: .70s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=guinea] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=guinea] .bp26-actor-sheet { animation-duration: .70s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=guinea] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=guinea] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V46 · Frog illustrated hop; lift is embedded in the frames, not physics. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=frog] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=frog] .animal-animated { animation-duration: .72s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=frog] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=frog] .bp26-actor-sheet { animation-duration: .72s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=frog] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=frog] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V47 · Frontal crab, lateral steps; travel is controlled by the runtime. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=crab] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=crab] .animal-animated { animation-duration: .60s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=crab] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=crab] .bp26-actor-sheet { animation-duration: .60s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=crab] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=crab] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V48 · Penguin illustrated short steps, alternating feet. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=penguin] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=penguin] .animal-animated { animation-duration: .76s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=penguin] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=penguin] .bp26-actor-sheet { animation-duration: .76s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=penguin] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=penguin] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V49 · Crocodile low walking cycle, alternating supports and tail positions. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=croc] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=croc] .animal-animated { animation-duration: .80s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=croc] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=croc] .bp26-actor-sheet { animation-duration: .80s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=croc] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=croc] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V50 · Fire salamander, low steps and undulating tail. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=salamander] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=salamander] .animal-animated { animation-duration: .74s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=salamander] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=salamander] .bp26-actor-sheet { animation-duration: .74s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=salamander] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=salamander] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V51 · Bear cub quadrupedal steps. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bear] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bear] .animal-animated { animation-duration: .84s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=bear] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=bear] .bp26-actor-sheet { animation-duration: .84s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bear] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=bear] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V52 · Sloth slow crawling. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=sloth] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=sloth] .animal-animated { animation-duration: 1.20s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=sloth] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=sloth] .bp26-actor-sheet { animation-duration: 1.20s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=sloth] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=sloth] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V52 · Fox light quadrupedal gait. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=fox] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=fox] .animal-animated { animation-duration: .64s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=fox] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=fox] .bp26-actor-sheet { animation-duration: .64s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=fox] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=fox] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V52 · Chick short steps. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=chick] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=chick] .animal-animated { animation-duration: .52s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=chick] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=chick] .bp26-actor-sheet { animation-duration: .52s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=chick] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=chick] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V53 · bird: folded wings, illustrated ground steps. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bird] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bird] .animal-animated { animation-duration: 0.56s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=bird] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=bird] .bp26-actor-sheet { animation-duration: 0.56s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bird] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=bird] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V53 · pigeon: folded wings, illustrated ground steps. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=pigeon] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=pigeon] .animal-animated { animation-duration: 0.66s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=pigeon] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=pigeon] .bp26-actor-sheet { animation-duration: 0.66s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=pigeon] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=pigeon] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V53 · cockatiel: folded wings, illustrated ground steps. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=cockatiel] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=cockatiel] .animal-animated { animation-duration: 0.68s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=cockatiel] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=cockatiel] .bp26-actor-sheet { animation-duration: 0.68s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=cockatiel] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=cockatiel] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V54 · lovebird: illustrated surface movement. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=lovebird] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=lovebird] .animal-animated { animation-duration: 0.62s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=lovebird] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=lovebird] .bp26-actor-sheet { animation-duration: 0.62s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=lovebird] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=lovebird] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V54 · owl: illustrated surface movement. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=owl] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=owl] .animal-animated { animation-duration: 0.80s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=owl] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=owl] .bp26-actor-sheet { animation-duration: 0.80s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=owl] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=owl] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}
+
+/* V54 · bat: illustrated surface movement. */
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bat] { animation: none !important; }
+.v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bat] .animal-animated { animation-duration: 0.76s !important; image-rendering: auto !important; }
+.v9-walker[data-pose=walk] .v9-visual[data-kind=bat] .v9-hat { visibility: hidden; }
+.bp24-room-actor.walk .bp25-room-animal[data-animal=bat] .bp26-actor-sheet { animation-duration: 0.76s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker[data-pose=walk] .v9-visual[data-kind=bat] .animal-animated,
+  .bp24-room-actor.walk .bp25-room-animal[data-animal=bat] .bp26-actor-sheet { animation: none !important; background-position: 0 0 !important; }
+}

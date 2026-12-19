@@ -1,0 +1,65 @@
+/* V55 · Local facial retouch on the approved resting portrait.
+   The original pose atlas remains available; no walking, flight or action override. */
+[data-animal=rat] { --blink-cycle: 5.4s; }
+[data-animal=bird] { --blink-cycle: 6.7s; }
+[data-animal=cat] { --blink-cycle: 6.2s; }
+[data-animal=dog] { --blink-cycle: 5.8s; }
+/* V56: six additional species, using the same resting renderer. */
+[data-animal=guinea] { --blink-cycle: 5.6s; }
+[data-animal=bunny] { --blink-cycle: 6.4s; }
+[data-animal=bear] { --blink-cycle: 7.0s; }
+[data-animal=sloth] { --blink-cycle: 8.0s; }
+[data-animal=chick] { --blink-cycle: 5.2s; }
+[data-animal=penguin] { --blink-cycle: 6.8s; }
+/* V57: nine additional species. */
+[data-animal=frog] { --blink-cycle: 5.9s; }
+[data-animal=croc] { --blink-cycle: 7.4s; }
+[data-animal=salamander] { --blink-cycle: 6.2s; }
+[data-animal=crab] { --blink-cycle: 6.6s; }
+[data-animal=pigeon] { --blink-cycle: 6.1s; }
+[data-animal=cockatiel] { --blink-cycle: 6.5s; }
+[data-animal=lovebird] { --blink-cycle: 5.7s; }
+[data-animal=owl] { --blink-cycle: 7.8s; }
+[data-animal=bat] { --blink-cycle: 7.2s; }
+/* V58: fox uses a separate open-eye resting atlas. */
+[data-animal=fox] { --blink-cycle: 6.3s; }
+.v9-companion .v9-walker:is([data-pose=idle],:not([data-pose])) .animal-animated[data-blink=true] {
+  background-image: var(--blink) !important;
+  background-size:400% 100%;
+  animation: bp55-blink var(--blink-cycle,6s) steps(1,end) var(--blink-delay,0s) infinite !important;
+  image-rendering:auto !important;
+}
+@keyframes bp55-blink {
+  0%, 62%, 67.5%, 100% { background-position:0 0; }
+  63%, 66.5% { background-position:33.333333% 0; }
+  64% { background-position:66.666667% 0; }
+}
+.bp24-room-actor.idle .bp26-actor-sheet.bp55-blink-sheet:not(.bp26-actor-fallback) {
+  animation:bp55-blink-room var(--blink-cycle,6s) steps(1,end) var(--blink-delay,0s) infinite !important;
+}
+@keyframes bp55-blink-room {
+  0%, 62%, 67.5%, 100% { transform:translateX(0); }
+  63%, 66.5% { transform:translateX(-25%); }
+  64% { transform:translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v9-companion .v9-walker:is([data-pose=idle],:not([data-pose])) .animal-animated[data-blink=true] {
+    animation:none !important;
+    background-position:0 0 !important;
+  }
+  .bp24-room-actor.idle .bp26-actor-sheet.bp55-blink-sheet:not(.bp26-actor-fallback) {
+    animation:none !important;
+    transform:none !important;
+  }
+}
+
+/* V59 · Static facial reactions are exclusive poses, never a layer over sleep or flight. */
+.v9-companion .v9-walker:is([data-pose=happy],[data-pose=curious],[data-pose=surprised]) .animal-animated[data-expression=true] {
+  background-image:var(--expression) !important;
+  background-size:400% 100% !important;
+  animation:none !important;
+  image-rendering:auto !important;
+}
+.v9-companion .v9-walker[data-pose=happy] .animal-animated[data-expression=true] { background-position:33.333333% 0 !important; }
+.v9-companion .v9-walker[data-pose=curious] .animal-animated[data-expression=true] { background-position:66.666667% 0 !important; }
+.v9-companion .v9-walker[data-pose=surprised] .animal-animated[data-expression=true] { background-position:100% 0 !important; }

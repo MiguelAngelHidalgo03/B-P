@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+global.window = global;
+require('../src/core/utils.js');
+require('../src/services/storage.js');
+const memory=new Map();
+const storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
+const repo=BP.storage;
+assert.equal(repo.key,'nuestro-rincon-v3');
+const d=repo.load(storage);assert.equal(d.money.miguel.liquid,0);assert.deepEqual(d.tasks,[]);
+d.v3=true;d.finance={maria:{rows:[{id:'one',amount:12.34}]},miguel:{rows:[]}};
+d.bp22={boards23:{maria:{items:[{name:'Ideas',board:{notes:[{text:'Conservar',x:10,y:15}]}}]}},prefs23:{names:{maria:'María',miguel:'Miguel Ángel'}}};
+repo.save(d,storage);assert.deepEqual(repo.load(storage),d);
+const corrupt='{invalid';storage.setItem(repo.key,corrupt);assert.throws(()=>repo.load(storage));assert.equal(storage.getItem(repo.key),corrupt);assert.throws(()=>repo.save({},storage));assert.equal(storage.getItem(repo.key),corrupt);
+assert.equal(BP.utils.dateISO(BP.utils.shiftDays(new Date(2026,11,31),1)),'2027-01-01');assert.equal(BP.utils.h('<a>'),'&lt;a&gt;');
+console.log('OK: almacenamiento, clave estable, datos completos, error sin sobrescritura, utilidades.');

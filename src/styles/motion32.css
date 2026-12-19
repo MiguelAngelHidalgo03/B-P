@@ -1,0 +1,14 @@
+/* V36 · Original resting artwork. Keep the floor contact stable and avoid double breathing. */
+.bp24-house-grid .bp24-room-actor.sleep { animation:none !important; }
+.bp24-house-grid .bp24-room-actor.sleep .bp26-actor-sheet { animation-duration:3.6s !important; }
+.v9-companion .v9-walker[data-pose=sleep] .v9-visual:is([data-kind=rat],[data-kind=bird],[data-kind=cat],[data-kind=dog],[data-kind=pigeon],[data-kind=cockatiel],[data-kind=lovebird],[data-kind=guinea],[data-kind=bear],[data-kind=sloth],[data-kind=bunny],[data-kind=fox],[data-kind=owl],[data-kind=penguin],[data-kind=croc],[data-kind=frog],[data-kind=salamander],[data-kind=crab],[data-kind=bat],[data-kind=chick]),
+.v9-companion .v9-walker[data-pose=special] .v9-visual[data-kind=cat] { animation:none !important; }
+.v9-companion .v9-walker[data-pose=sleep] .v9-visual:is([data-kind=rat],[data-kind=bird],[data-kind=cat],[data-kind=dog],[data-kind=pigeon],[data-kind=cockatiel],[data-kind=lovebird],[data-kind=guinea],[data-kind=bear],[data-kind=sloth],[data-kind=bunny],[data-kind=fox],[data-kind=owl],[data-kind=penguin],[data-kind=croc],[data-kind=frog],[data-kind=salamander],[data-kind=crab],[data-kind=bat],[data-kind=chick]) .animal-animated,
+.v9-companion .v9-walker[data-pose=special] .v9-visual[data-kind=cat] .animal-animated { animation-duration:3.6s !important; image-rendering:auto !important; }
+/* Resting cat uses a lower silhouette; the current hats do not have a lying anchor. */
+.v9-walker[data-pose=special] .v9-visual[data-kind=cat] .v9-hat { visibility:hidden; }
+@media (prefers-reduced-motion:reduce) {
+ .bp24-house-grid .bp24-room-actor.sleep .bp26-actor-sheet,
+ .v9-companion .v9-walker[data-pose=sleep] .animal-animated,
+ .v9-companion .v9-walker[data-pose=special] .v9-visual[data-kind=cat] .animal-animated { animation:none !important; }
+}
